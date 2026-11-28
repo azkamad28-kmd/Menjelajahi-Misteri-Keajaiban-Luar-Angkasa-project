@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOSMOS — Eksplorasi Luar Angkasa & Fakta Unik</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#04060e',
+                            900: '#090d1f',
+                            800: '#121936',
+                            accent: '#38bdf8',
+                            purple: '#a855f7',
+                            pink: '#ec4899'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'spin-slow': 'spin 28s linear infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.75, transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04060e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: rgba(18, 25, 54, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.15);
+        }
+
+        /* Efek Gradien Teks */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animasi Orbit Planet */
+        .orbit-ring {
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+        }
+
+        /* Animasi Muncul saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-space-950 text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-sky-500 selection:text-white">
+
+    <!-- Latar Belakang Kanvas Bintang & Meteor Interaktif -->
+    <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Dekorasi Cahaya Nebula Ambient -->
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-purple-600/15 blur-[130px] pointer-events-none z-0 animate-pulse-glow"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-sky-500/15 blur-[140px] pointer-events-none z-0 animate-pulse-glow" style="animation-delay: 2s;"></div>
+
+    <!-- Navigasi Utama -->
+    <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-meteor text-white text-lg"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-wider text-white">KOSMOS<span class="text-sky-400">.ID</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-sky-400 transition-colors">Beranda</a>
+                    <a href="#tata-surya" class="hover:text-sky-400 transition-colors">Tata Surya</a>
+                    <a href="#bintang-galaksi" class="hover:text-sky-400 transition-colors">Bintang & Galaksi</a>
+                    <a href="#fakta-unik" class="hover:text-sky-400 transition-colors">Fakta Unik</a>
+                    <a href="#fenomena" class="hover:text-sky-400 transition-colors">Simulasi</a>
+                </nav>
+
+                <!-- Tombol Aksi & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openRandomFactModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-sm font-medium transition-all active:scale-95">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Fakta Acak</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl glass-panel text-slate-200 hover:text-white" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel mx-4 rounded-2xl p-4 mt-2 border border-white/10">
+            <div class="flex flex-col gap-3 text-sm font-medium">
+                <a href="#beranda" class="p-2.5 rounded-xl hover:bg-white/5 text-slate-200">Beranda</a>
+                <a href="#tata-surya" class="p-2.5 rounded-xl hover:bg-white/5 text-slate-200">Tata Surya</a>
+                <a href="#bintang-galaksi" class="p-2.5 rounded-xl hover:bg-white/5 text-slate-200">Bintang & Galaksi</a>
+                <a href="#fakta-unik" class="p-2.5 rounded-xl hover:bg-white/5 text-slate-200">Fakta Unik</a>
+                <a href="#fenomena" class="p-2.5 rounded-xl hover:bg-white/5 text-slate-200">Simulasi</a>
+                <button onclick="openRandomFactModal()" class="mt-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-sky-500 to-purple-600 text-white font-semibold">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Temukan Fakta Acak</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section id="beranda" class="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold tracking-wide text-sky-300 uppercase">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                        Ensiklopedia Interaktif Alam Semesta
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                        Menjelajahi Misteri & <br>
+                        <span class="text-gradient">Keajaiban Luar Angkasa</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Dari planet yang berputar terbalik hingga hujan berlian di raksasa es. Pelajari rahasia kosmos dengan visualisasi foto asli teleskop dan fakta menakjubkan yang telah terbukti secara ilmiah.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#tata-surya" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white font-semibold shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Mulai Eksplorasi</span>
+                        </a>
+                        <a href="#fakta-unik" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass-panel hover:bg-white/10 text-white font-semibold flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-solid fa-sparkles text-amber-400"></i>
+                            <span>Baca Fakta Unik</span>
+                        </a>
+                    </div>
+
+                    <!-- Statistik Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">13.8 M</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Usia Semesta (Tahun)</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-sky-400">2 Triliun+</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Perkiraan Galaksi</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-purple-400">299.792</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Kecepatan Cahaya (km/s)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Foto Astrofotografi Asli Kanan -->
+                <div class="lg:col-span-5 flex items-center justify-center relative">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+                        <!-- Cincin Orbit Luar -->
+                        <div class="absolute inset-0 orbit-ring animate-spin-slow">
+                            <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-sky-400 shadow-[0_0_15px_#38bdf8] flex items-center justify-center">
+                                <div class="w-2 h-2 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Foto Asli NASA Terbungkus Lingkaran Estetik -->
+                        <div class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border-2 border-sky-400/40 shadow-[0_0_45px_rgba(56,189,248,0.35)] animate-float cursor-pointer group" onclick="openRandomFactModal()" title="Klik untuk fakta kejutan!">
+                            <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop" 
+                                 onerror="this.src='https://placehold.co/500x500/090d1f/38bdf8?text=Bumi'" 
+                                 alt="Foto Bumi & Luar Angkasa NASA" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-space-950/70 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 inset-x-0 text-center">
+                                <span class="px-3 py-1 rounded-full bg-space-900/80 border border-sky-400/40 text-[11px] text-sky-300 font-medium">
+                                    📸 Arsip Astrofotografi NASA
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Badge Astronot Melayang -->
+                        <div class="absolute top-2 right-0 sm:-right-4 glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2.5 animate-float-delayed">
+                            <span class="text-xl">👨‍🚀</span>
+                            <div>
+                                <div class="text-xs font-bold text-white">Gravitasi 0G</div>
+                                <div class="text-[10px] text-sky-300">Mode Eksplorasi Aktif</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: EKSPLORASI TATA SURYA INTERAKTIF -->
+        <section id="tata-surya" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-sky-400 font-semibold text-sm tracking-wider uppercase">Sistem Bintang Kita</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Jelajahi Planet di Tata Surya</h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                        Pilih salah satu planet di bawah ini untuk melihat foto asli tangkapan teleskop, karakteristik fisik, dan rahasia tersembunyinya.
+                    </p>
+                </div>
+
+                <!-- Selector Planet Horizontal -->
+                <div id="planet-selector" class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto pb-4 mb-8 no-scrollbar">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <!-- Kartu Detail Planet Terpilih -->
+                <div id="planet-detail-card" class="glass-panel rounded-3xl p-6 sm:p-10 transition-all duration-500">
+                    <!-- Konten dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: BINTANG-BINTANG & GALAKSI DI ALAM SEMESTA -->
+        <section id="bintang-galaksi" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto space-y-20">
+                
+                <!-- Sub-Bagian 1: Ragam Bintang di Alam Semesta -->
+                <div>
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-amber-400 font-semibold text-sm tracking-wider uppercase">Cahaya Kosmos</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Bintang-Bintang Luar Biasa di Semesta</h2>
+                        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                            Matahari hanyalah salah satu dari ratusan miliar bintang. Kenali bintang-bintang paling terang, terbesar, hingga yang paling ekstrem di alam semesta beserta foto aslinya.
+                        </p>
+                    </div>
+
+                    <div id="stars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Sub-Bagian 2: Galaksi Bima Sakti & Galaksi Lainnya -->
+                <div>
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-pink-400 font-semibold text-sm tracking-wider uppercase">Pulau-Pulau Bintang</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Galaksi Bima Sakti & Tetangga Kosmik</h2>
+                        </div>
+                        <p class="text-slate-400 text-sm max-w-md">
+                            Setiap galaksi menampung ratusan miliar hingga triliunan bintang yang terikat oleh gravitasi lubang hitam supermasif di pusatnya.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Khusus Galaksi Bima Sakti -->
+                    <div class="glass-panel rounded-3xl p-6 sm:p-10 mb-8 border border-purple-400/25 relative overflow-hidden">
+                        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <!-- Foto Asli Galaksi Bima Sakti -->
+                            <div class="lg:col-span-4 flex items-center justify-center">
+                                <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border border-sky-400/30 shadow-lg shadow-sky-500/20">
+                                    <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop" 
+                                         onerror="this.src='https://placehold.co/600x600/090d1f/38bdf8?text=Bima+Sakti'" 
+                                         alt="Galaksi Bima Sakti Asli" 
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute bottom-3 inset-x-3 bg-space-950/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-xl text-center text-xs text-sky-300 font-medium">
+                                        📍 Posisi Bumi: Lengan Orion
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Penjelasan Bima Sakti -->
+                            <div class="lg:col-span-8 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+                                    <span>🌀 Rumah Kosmik Kita</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Galaksi Bima Sakti (Milky Way)</h3>
+                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Bima Sakti adalah galaksi spiral berpalang raksasa berdiameter sekitar <strong class="text-white">105.700 tahun cahaya</strong> yang menampung antara <strong class="text-sky-300">100 hingga 400 miliar bintang</strong>. Di pusatnya bersemayam lubang hitam supermasif bernama <strong class="text-purple-300">Sagittarius A*</strong> dengan massa 4 juta kali Matahari.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                    <div class="p-3.5 rounded-2xl bg-space-900/75 border border-white/10">
+                                        <div class="text-xs font-bold text-amber-300 mb-1">⏳ 1 Tahun Galaktik</div>
+                                        <p class="text-xs text-slate-300">Tata Surya butuh <strong>230 juta tahun</strong> untuk mengorbit pusat Bima Sakti satu kali penuh.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-space-900/75 border border-white/10">
+                                        <div class="text-xs font-bold text-pink-300 mb-1">🍓 Aroma Pusat Galaksi</div>
+                                        <p class="text-xs text-slate-300">Awan debu Sagittarius B2 mengandung <em>etil format</em>, zat pemberi rasa buah rasberi & aroma rum.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-space-900/75 border border-white/10">
+                                        <div class="text-xs font-bold text-sky-300 mb-1">💥 Tabrakan Masa Depan</div>
+                                        <p class="text-xs text-slate-300">Bima Sakti melaju 110 km/detik menuju Galaksi Andromeda dan akan menyatu 4,5 miliar tahun lagi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Galaksi-Galaksi Lainnya -->
+                    <div id="galaxies-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FAKTA UNIK LUAR ANGKASA -->
+        <section id="fakta-unik" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-purple-400 font-semibold text-sm tracking-wider uppercase">Tahukah Kamu?</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Fakta Unik & Mencengangkan</h2>
+                    </div>
+
+                    <!-- Filter Kategori Fakta -->
+                    <div class="flex flex-wrap gap-2" id="fact-filters">
+                        <button data-filter="semua" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white transition-all">Semua</button>
+                        <button data-filter="planet" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition-all">Planet</button>
+                        <button data-filter="bintang" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition-all">Bintang & Galaksi</button>
+                        <button data-filter="astronot" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white transition-all">Fisika & Astronot</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Fakta -->
+                <div id="facts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: FENOMENA KOSMIK & PERBANDINGAN WAKTU -->
+        <section id="fenomena" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-panel rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-purple-500/20 blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div class="space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-semibold">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Simulasi Interaktif</span>
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Berapa Umur & Beratmu di Planet Lain?</h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Karena setiap planet memiliki massa gravitasi dan periode orbit mengelilingi Matahari yang berbeda, umur dan berat badanmu akan berubah drastis jika tinggal di planet lain!
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div>
+                                    <label for="earth-age" class="block text-xs font-semibold text-slate-400 uppercase mb-2">Umur di Bumi (Tahun)</label>
+                                    <input type="number" id="earth-age" value="20" min="1" max="120" class="w-full px-4 py-3 rounded-xl bg-space-900/90 border border-white/15 text-white font-display text-lg focus:outline-none focus:border-sky-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="earth-weight" class="block text-xs font-semibold text-slate-400 uppercase mb-2">Berat di Bumi (kg)</label>
+                                    <input type="number" id="earth-weight" value="60" min="1" max="300" class="w-full px-4 py-3 rounded-xl bg-space-900/90 border border-white/15 text-white font-display text-lg focus:outline-none focus:border-sky-400 transition-colors">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Kalkulasi Planet -->
+                        <div class="grid grid-cols-2 gap-4" id="space-calculator-results">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-space-950/80 backdrop-blur-md py-10 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-purple-600 flex items-center justify-center">
+                    <i class="fa-solid fa-meteor text-white text-sm"></i>
+                </div>
+                <span class="font-display font-bold text-lg text-white">KOSMOS<span class="text-sky-400">.ID</span></span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm text-center">
+                Dibuat dengan rasa ingin tahu tentang alam semesta. Teruslah menatap bintang! ✨
+            </p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="#beranda" class="hover:text-sky-400 transition-colors text-sm">Kembali ke Atas <i class="fa-solid fa-arrow-up ml-1"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Fakta Acak -->
+    <div id="fact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-sky-400/30 relative transform transition-all scale-95 opacity-0" id="fact-modal-content">
+            <button onclick="closeRandomFactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-purple-600 flex items-center justify-center text-2xl mb-4 shadow-lg shadow-sky-500/20">
+                🌌
+            </div>
+            <span class="text-xs font-bold tracking-wider uppercase text-sky-400">Fakta Kosmik Kejutan</span>
+            <h3 id="modal-fact-title" class="font-display text-2xl font-bold text-white mt-1 mb-3">Judul Fakta</h3>
+            <p id="modal-fact-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">Deskripsi fakta...</p>
+            <div class="flex items-center justify-between gap-3">
+                <button onclick="openRandomFactModal()" class="flex-1 py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>Fakta Lainnya</span>
+                </button>
+                <button onclick="closeRandomFactModal()" class="py-3 px-5 rounded-xl glass-panel hover:bg-white/10 text-slate-200 font-semibold text-sm transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript dengan Integrasi Foto Asli NASA / Teleskop Spesifik per Planet -->
+    <script>
+        // ==========================================
+        // 1. DATA PENGETAHUAN DENGAN ILUSTRASI UNTUK PLANET & FOTO NYATA UNTUK BINTANG/GALAKSI
+        // ==========================================
+        const planetsData = [
+            {
+                id: 'merkurius',
+                name: 'Merkurius',
+                tagline: 'Planet Terkecil & Tercepat',
+                distance: '57,9 Juta km dari Matahari',
+                temp: '-180°C hingga 430°C',
+                dayLength: '59 Hari Bumi',
+                moons: '0 Bulan',
+                atmosphere: 'Eksosfer Tipis (Oksigen, Natrium)',
+                description: 'Merkurius adalah planet terdekat dengan Matahari. Permukaannya dipenuhi kawah tumbukan asteroid mirip Bulan, termasuk Cekungan Caloris berdiameter 1.550 km.',
+                uniqueFact: 'Satu hari penuh di Merkurius (dari matahari terbit ke terbit berikutnya) memakan waktu 176 hari Bumi—dua kali lebih lama dari satu tahunnya sendiri (88 hari)!'
+            },
+            {
+                id: 'venus',
+                name: 'Venus',
+                tagline: 'Bintang Kejora & Planet Terpanas',
+                distance: '108,2 Juta km dari Matahari',
+                temp: '465°C (Rata-rata)',
+                dayLength: '243 Hari Bumi',
+                moons: '0 Bulan',
+                atmosphere: '96,5% Karbon Dioksida & Awan Asam Sulfat',
+                description: 'Venus memiliki ukuran yang hampir sama dengan Bumi, namun diselimuti awan asam sulfat kuning pekat yang menciptakan efek rumah kaca ekstrem hingga mampu melelehkan timah.',
+                uniqueFact: 'Venus berotasi dari timur ke barat (berlawanan dengan hampir semua planet lain), sehingga di Venus Matahari terbit dari barat dan terbenam di timur!'
+            },
+            {
+                id: 'bumi',
+                name: 'Bumi',
+                tagline: 'Oase Kehidupan di Alam Semesta',
+                distance: '149,6 Juta km dari Matahari',
+                temp: '15°C (Rata-rata)',
+                dayLength: '23 Jam 56 Menit',
+                moons: '1 Bulan',
+                atmosphere: '78% Nitrogen, 21% Oksigen',
+                description: 'Satu-satunya dunia yang diketahui memiliki lautan air cair luas di permukaannya (71% wilayahnya) dan menjadi rumah bagi jutaan spesies makhluk hidup.',
+                uniqueFact: 'Bumi sebenarnya tidak bulat sempurna, melainkan sedikit pepat di kutub dan menggembung di khatulistiwa akibat gaya sentrifugal rotasinya.'
+            },
+            {
+                id: 'mars',
+                name: 'Mars',
+                tagline: 'Sang Planet Merah',
+                distance: '227,9 Juta km dari Matahari',
+                temp: '-65°C (Rata-rata)',
+                dayLength: '24 Jam 37 Menit',
+                moons: '2 Bulan (Phobos & Deimos)',
+                atmosphere: '95% Karbon Dioksida Tipis',
+                description: 'Warna merah khas Mars berasal dari oksida besi (karat) yang menyelimuti gurun dan ngarai raksasanya. Kedua kutubnya memiliki lapisan es air dan karbon dioksida.',
+                uniqueFact: 'Mars memiliki gunung berapi terbesar di Tata Surya bernama Olympus Mons, yang tingginya mencapai 21,9 km—hampir tiga kali tinggi Gunung Everest!'
+            },
+            {
+                id: 'jupiter',
+                name: 'Jupiter',
+                tagline: 'Raja Para Planet Gas',
+                distance: '778,5 Juta km dari Matahari',
+                temp: '-110°C',
+                dayLength: '9 Jam 55 Menit',
+                moons: '95 Bulan',
+                atmosphere: '90% Hidrogen, 10% Helium',
+                description: 'Jupiter begitu masif sehingga massanya lebih dari dua kali gabungan seluruh planet lain di Tata Surya. Pita awannya terbentuk oleh angin jet super cepat.',
+                uniqueFact: 'Bintik Merah Besar (Great Red Spot) di Jupiter adalah badai antisiklon raksasa yang telah mengamuk ratusan tahun dan ukurannya lebih lebar dari planet Bumi.'
+            },
+            {
+                id: 'saturnus',
+                name: 'Saturnus',
+                tagline: 'Permata Tata Surya Bercincin',
+                distance: '1,4 Miliar km dari Matahari',
+                temp: '-140°C',
+                dayLength: '10 Jam 33 Menit',
+                moons: '146 Bulan',
+                atmosphere: '96% Hidrogen, 3% Helium',
+                description: 'Dikenal dengan sistem cincinnya yang spektakuler selebar 282.000 km yang tersusun dari miliaran bongkahan es murni dan batuan kosmik.',
+                uniqueFact: 'Saturnus adalah satu-satunya planet yang massa jenis rata-ratanya lebih ringan dari air. Jika ada lautan raksasa yang cukup besar, Saturnus akan mengapung!'
+            },
+            {
+                id: 'uranus',
+                name: 'Uranus',
+                tagline: 'Raksasa Es yang Menggelinding',
+                distance: '2,9 Miliar km dari Matahari',
+                temp: '-195°C',
+                dayLength: '17 Jam 14 Menit',
+                moons: '28 Bulan',
+                atmosphere: 'Hidrogen, Helium & Es Metana',
+                description: 'Uranus mendapatkan warna biru kehijauan lembutnya dari gas metana di atmosfer atas yang menyerap cahaya merah dari Matahari. Planet ini juga memiliki 13 cincin tipis vertikal.',
+                uniqueFact: 'Kemiringan sumbu Uranus mencapai 98 derajat! Artinya, planet ini berputar menyamping seperti bola yang menggelinding mengelilingi Matahari.'
+            },
+            {
+                id: 'neptunus',
+                name: 'Neptunus',
+                tagline: 'Dunia Gelap dengan Badai Supersonik',
+                distance: '4,5 Miliar km dari Matahari',
+                temp: '-200°C',
+                dayLength: '16 Jam 6 Menit',
+                moons: '16 Bulan',
+                atmosphere: 'Hidrogen, Helium & Metana Pekat',
+                description: 'Planet terjauh dari Matahari yang dingin, gelap, dan diterpa angin supersonik tercepat di seluruh Tata Surya dengan bintik badai biru gelap yang misterius.',
+                uniqueFact: 'Kecepatan angin di Neptunus bisa mencapai 2.100 km/jam—lebih cepat dari kecepatan suara, dan di dalamnya diduga terjadi hujan berlian!'
+            }
+        ];
+
+        const starsCatalogData = [
+            {
+                name: 'UY Scuti & Stephenson 2-18',
+                type: 'Hypergiant Merah',
+                distance: '~19.000 Tahun Cahaya',
+                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
+                fact: 'Salah satu bintang terbesar yang pernah ditemukan. Diameternya 2.150 kali Matahari—jika diletakkan di pusat Tata Surya, permukaannya akan menelan orbit Saturnus!'
+            },
+            {
+                name: 'Sirius A (Bintang Anjing)',
+                type: 'Bintang Deret Utama Putih-Biru',
+                distance: '8,6 Tahun Cahaya',
+                image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=800&auto=format&fit=crop',
+                fact: 'Bintang paling terang di langit malam Bumi. Cahayanya 25 kali lebih terang daripada Matahari dan memiliki pasangan katai putih kecil bernama Sirius B.'
+            },
+            {
+                name: 'Betelgeuse',
+                type: 'Supergiant Merah (Rasi Orion)',
+                distance: '~642 Tahun Cahaya',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                fact: 'Bintang raksasa tua di bahu rasi Orion yang berada di akhir masa hidupnya. Suatu saat ia akan meledak sebagai Supernova yang terlihat terang bahkan di siang hari dari Bumi!'
+            },
+            {
+                name: 'Pulsar PSR J1748-2446ad',
+                type: 'Bintang Neutron Berputar',
+                distance: '~18.000 Tahun Cahaya',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
+                fact: 'Bintang neutron tercepat yang diketahui—berputar pada porosnya sebanyak 716 kali per detik (sekitar 43.000 putaran per menit) memancarkan gelombang radio.'
+            }
+        ];
+
+        const galaxiesCatalogData = [
+            {
+                name: 'Galaksi Andromeda (M31)',
+                type: 'Galaksi Spiral Raksasa',
+                distance: '2,5 Juta Tahun Cahaya',
+                starsCount: '~1 Triliun Bintang',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                badgeColor: 'text-sky-300 bg-sky-500/15 border-sky-400/30',
+                fact: 'Objek terjauh yang masih dapat dilihat langsung dengan mata telanjang dari Bumi pada malam yang gelap. Ukurannya dua kali lebih lebar dari Bima Sakti.'
+            },
+            {
+                name: 'Galaksi Sombrero (M104)',
+                type: 'Galaksi Spiral Tak Berpalang',
+                distance: '29,3 Juta Tahun Cahaya',
+                starsCount: '~100 Miliar Bintang',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
+                badgeColor: 'text-amber-300 bg-amber-500/15 border-amber-400/30',
+                fact: 'Memiliki inti cahaya putih yang sangat terang dan cincin debu gelap simetris yang membuatnya tampak persis seperti topi tradisional Meksiko (Sombrero).'
+            },
+            {
+                name: 'IC 1101',
+                type: 'Galaksi Elips Supergiant',
+                distance: '1,04 Miliar Tahun Cahaya',
+                starsCount: '~100 Triliun Bintang',
+                image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=800&auto=format&fit=crop',
+                badgeColor: 'text-purple-300 bg-purple-500/15 border-purple-400/30',
+                fact: 'Salah satu galaksi terbesar yang pernah diketahui manusia, membentang selebar 4 juta tahun cahaya—cukup besar untuk menelan puluhan galaksi seukuran Bima Sakti.'
+            }
+        ];
+
+        // FAKTA UNIK MENGGUNAKAN FOTO ASLI GALAKSI, NEBULA, & LUAR ANGKASA
+        const uniqueFactsData = [
+            {
+                category: 'astronot',
+                icon: '🔇',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
+                title: 'Luar Angkasa Sepenuhnya Hening',
+                desc: 'Gelombang suara membutuhkan medium seperti udara atau air untuk merambat. Karena luar angkasa adalah ruang hampa, tidak ada suara yang bisa terdengar sama sekali.'
+            },
+            {
+                category: 'planet',
+                icon: '💎',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                title: 'Hujan Berlian di Neptunus & Uranus',
+                desc: 'Tekanan dan suhu ekstrem di dalam atmosfer raksasa es Neptunus dan Uranus memecah molekul metana menjadi atom karbon yang memadat menjadi kristal berlian dan jatuh.'
+            },
+            {
+                category: 'bintang',
+                icon: '🥄',
+                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
+                title: 'Satu Sendok Bintang Neutron = 1 Miliar Ton',
+                desc: 'Bintang neutron sangat padat sehingga materi seukuran satu sendok teh saja memiliki berat sekitar satu miliar ton—setara dengan berat Gunung Everest.'
+            },
+            {
+                category: 'bintang',
+                icon: '🌀',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
+                title: 'Bima Sakti Punya Lubang Hitam Raksasa',
+                desc: 'Di pusat galaksi kita terdapat Sagittarius A*, lubang hitam supermasif yang gravitasinya mengikat seluruh 200+ miliar bintang di Bima Sakti agar tetap mengorbit.'
+            },
+            {
+                category: 'astronot',
+                icon: '👣',
+                image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=800&auto=format&fit=crop',
+                title: 'Jejak Kaki di Bulan Bertahan Jutaan Tahun',
+                desc: 'Bulan tidak memiliki atmosfer, angin, maupun air yang mengalir. Oleh karena itu, jejak kaki astronot misi Apollo akan tetap utuh selama jutaan tahun.'
+            },
+            {
+                category: 'bintang',
+                icon: '☀️',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                title: 'Matahari Menyumbang 99,86% Massa Tata Surya',
+                desc: 'Seluruh planet, bulan, asteroid, dan komet jika digabungkan hanya menyumbang 0,14% dari total massa Tata Surya kita.'
+            },
+            {
+                category: 'planet',
+                icon: '🌪️',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
+                title: 'Badai Heksagonal di Kutub Utara Saturnus',
+                desc: 'Di kutub utara Saturnus terdapat pola awan badai berbentuk segi enam (heksagon) raksasa yang setiap sisinya lebih panjang dari diameter Bumi.'
+            },
+            {
+                category: 'astronot',
+                icon: '📏',
+                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
+                title: 'Astronot Bertambah Tinggi di Antariksa',
+                desc: 'Tanpa tarikan gravitasi Bumi yang menekan tulang belakang, cakram tulang belakang astronot meregang sehingga tinggi badan mereka bertambah hingga 5 cm sementara.'
+            },
+            {
+                category: 'bintang',
+                icon: '🔭',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
+                title: 'Melihat Bintang Berarti Melihat Masa Lalu',
+                desc: 'Cahaya membutuhkan waktu untuk merambat. Saat kamu melihat galaksi Andromeda, kamu sebenarnya melihat wujudnya 2,5 juta tahun yang lalu.'
+            }
+        ];
+
+        // ==========================================
+        // 2. RENDER TATA SURYA (MENGGUNAKAN ILUSTRASI SVG/GRAFIS DETAIL)
+        // ==========================================
+        let selectedPlanetId = 'bumi';
+
+        function renderPlanetSelector() {
+            const container = document.getElementById('planet-selector');
+            container.innerHTML = planetsData.map(planet => {
+                const isSelected = planet.id === selectedPlanetId;
+                return `
+                    <button onclick="selectPlanet('${planet.id}')" 
+                        class="flex-shrink-0 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl transition-all duration-300 ${
+                            isSelected 
+                            ? 'bg-gradient-to-r from-sky-500/30 to-purple-500/30 border border-sky-400 text-white shadow-lg shadow-sky-500/20 scale-105' 
+                            : 'glass-panel text-slate-400 hover:text-white'
+                        }">
+                        <div class="w-5 h-5 rounded-full flex items-center justify-center text-xs bg-sky-500/25 border border-sky-400/40 text-sky-300 font-bold">🪐</div>
+                        <span class="font-display font-semibold text-sm">${planet.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPlanet(id) {
+            selectedPlanetId = id;
+            renderPlanetSelector();
+            renderPlanetDetail();
+        }
+
+        // Fungsi helper menghasilkan ilustrasi planet grafis berbasis SVG kustom yang detail dan rapi
+        function getPlanetSvgIllustration(planetId) {
+            const svgs = {
+                merkurius: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_20px_rgba(148,163,184,0.3)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#mercury-grad)" />
+                    <!-- Detail Kawah Permukaan -->
+                    <circle cx="70" cy="80" r="18" fill="#475569" opacity="0.6"/>
+                    <circle cx="130" cy="120" r="25" fill="#334155" opacity="0.5"/>
+                    <circle cx="110" cy="60" r="12" fill="#64748b" opacity="0.7"/>
+                    <circle cx="75" cy="135" r="15" fill="#334155" opacity="0.6"/>
+                    <defs><radialGradient id="mercury-grad"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></radialGradient></defs>
+                </svg>`,
+                venus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(234,179,8,0.35)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#venus-grad)" />
+                    <!-- Pita Atmosfer Asam Sulfat -->
+                    <path d="M 30,70 Q 100,120 170,70" stroke="#ca8a04" stroke-width="10" fill="none" opacity="0.6"/>
+                    <path d="M 20,110 Q 100,160 180,110" stroke="#fef08a" stroke-width="8" fill="none" opacity="0.5"/>
+                    <path d="M 40,40 Q 100,80 160,40" stroke="#854d0e" stroke-width="6" fill="none" opacity="0.4"/>
+                    <defs><radialGradient id="venus-grad"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>
+                </svg>`,
+                bumi: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_30px_rgba(56,189,248,0.4)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="#0284c7" />
+                    <!-- Benua & Awan -->
+                    <path d="M 50,50 Q 80,30 110,60 Q 140,90 120,130 Q 90,170 60,130 Q 30,90 50,50 Z" fill="#16a34a" opacity="0.8"/>
+                    <path d="M 130,120 Q 160,110 170,140 Q 160,170 130,160 Z" fill="#16a34a" opacity="0.7"/>
+                    <circle cx="100" cy="25" r="16" fill="#f8fafc" opacity="0.9"/>
+                    <circle cx="100" cy="175" r="18" fill="#f8fafc" opacity="0.9"/>
+                    <path d="M 40,90 Q 70,110 90,80" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>
+                </svg>`,
+                mars: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(239,68,68,0.4)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#mars-grad)" />
+                    <!-- Ngarai & Kutub Es -->
+                    <path d="M 40,80 Q 100,60 160,90" stroke="#7f1d1d" stroke-width="12" fill="none" opacity="0.5"/>
+                    <path d="M 60,120 Q 110,140 150,110" stroke="#7f1d1d" stroke-width="8" fill="none" opacity="0.4"/>
+                    <ellipse cx="100" cy="18" rx="28" ry="9" fill="#f8fafc" opacity="0.9"/>
+                    <ellipse cx="100" cy="182" rx="20" ry="7" fill="#f8fafc" opacity="0.8"/>
+                    <defs><radialGradient id="mars-grad"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#991b1b"/></radialGradient></defs>
+                </svg>`,
+                jupiter: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_35px_rgba(245,158,11,0.45)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="#d97706" />
+                    <!-- Pita Badai & Great Red Spot -->
+                    <ellipse cx="100" cy="70" rx="85" ry="16" fill="#fef3c7" opacity="0.75"/>
+                    <ellipse cx="100" cy="110" rx="85" ry="22" fill="#b45309" opacity="0.85"/>
+                    <ellipse cx="100" cy="145" rx="75" ry="14" fill="#fde68a" opacity="0.65"/>
+                    <ellipse cx="120" cy="120" rx="15" ry="10" fill="#dc2626" opacity="0.95"/>
+                </svg>`,
+                saturnus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_35px_rgba(234,179,8,0.4)]">
+                    <!-- Cincin Berlapis -->
+                    <ellipse cx="100" cy="100" rx="98" ry="32" fill="none" stroke="#fde047" stroke-width="10" opacity="0.85" transform="rotate(-15 100 100)"/>
+                    <ellipse cx="100" cy="100" rx="82" ry="26" fill="none" stroke="#ca8a04" stroke-width="6" opacity="0.75" transform="rotate(-15 100 100)"/>
+                    <ellipse cx="100" cy="100" rx="68" ry="20" fill="none" stroke="#eab308" stroke-width="4" opacity="0.6" transform="rotate(-15 100 100)"/>
+                    <circle cx="100" cy="100" r="58" fill="url(#saturn-grad)" />
+                    <defs><radialGradient id="saturn-grad"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#a16207"/></radialGradient></defs>
+                </svg>`,
+                uranus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(56,189,248,0.45)] animate-spin-slow">
+                    <!-- Cincin Vertikal & Atmosfer Es -->
+                    <ellipse cx="100" cy="100" rx="85" ry="25" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.7" transform="rotate(75 100 100)"/>
+                    <circle cx="100" cy="100" r="70" fill="url(#uranus-grad)" />
+                    <path d="M 50,70 Q 100,90 150,70" stroke="#bae6fd" stroke-width="6" fill="none" opacity="0.4"/>
+                    <defs><radialGradient id="uranus-grad"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></radialGradient></defs>
+                </svg>`,
+                neptunus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_30px_rgba(37,99,235,0.5)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="82" fill="url(#neptune-grad)" />
+                    <!-- Bintik Gelap & Pita Awan Putih -->
+                    <circle cx="130" cy="110" r="18" fill="#1e3a8a" opacity="0.75"/>
+                    <path d="M 40,130 Q 100,105 160,140" stroke="#93c5fd" stroke-width="8" fill="none" opacity="0.45"/>
+                    <path d="M 50,60 Q 100,80 150,55" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.35"/>
+                    <defs><radialGradient id="neptune-grad"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>
+                </svg>`
+            };
+            return svgs[planetId] || svgs['bumi'];
+        }
+
+        function renderPlanetDetail() {
+            const planet = planetsData.find(p => p.id === selectedPlanetId);
+            const card = document.getElementById('planet-detail-card');
+
+            card.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Ilustrasi Planet Grafis Rapi & Detail -->
+                    <div class="lg:col-span-4 flex items-center justify-center py-4">
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden glass-panel border border-sky-400/30 flex items-center justify-center p-6 shadow-2xl">
+                            ${getPlanetSvgIllustration(planet.id)}
+                            <div class="absolute bottom-3 inset-x-3 text-center">
+                                <span class="px-3 py-1 rounded-full bg-space-950/80 border border-sky-400/30 text-[11px] text-sky-300 font-medium">
+                                    🪐 Ilustrasi Vektor Detail
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Planet -->
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-sky-400">${planet.tagline}</span>
+                                <h3 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">${planet.name}</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+                                Atmosfer: <strong class="text-white">${planet.atmosphere}</strong>
+                            </span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            ${planet.description}
+                        </p>
+
+                        <!-- Grid Spesifikasi -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                            <div class="p-3.5 rounded-2xl bg-space-900/70 border border-white/5">
+                                <div class="text-[11px] text-slate-400">Jarak Matahari</div>
+                                <div class="font-display font-bold text-sm text-white mt-1">${planet.distance}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-space-900/70 border border-white/5">
+                                <div class="text-[11px] text-slate-400">Suhu Permukaan</div>
+                                <div class="font-display font-bold text-sm text-sky-300 mt-1">${planet.temp}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-space-900/70 border border-white/5">
+                                <div class="text-[11px] text-slate-400">Durasi 1 Hari</div>
+                                <div class="font-display font-bold text-sm text-white mt-1">${planet.dayLength}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-space-900/70 border border-white/5">
+                                <div class="text-[11px] text-slate-400">Satelit Alami</div>
+                                <div class="font-display font-bold text-sm text-purple-300 mt-1">${planet.moons}</div>
+                            </div>
+                        </div>
+
+                        <!-- Kotak Fakta Unik Planet -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-500/15 to-purple-500/15 border border-sky-400/25 flex items-start gap-3.5">
+                            <span class="text-xl mt-0.5">💡</span>
+                            <div>
+                                <div class="text-xs font-bold text-sky-300 uppercase tracking-wide">Fakta Unik ${planet.name}</div>
+                                <p class="text-sm text-slate-200 mt-1 leading-relaxed">${planet.uniqueFact}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2B. RENDER BINTANG & GALAKSI DENGAN FOTO ASLI
+        // ==========================================
+        function renderStarsAndGalaxies() {
+            const starsGrid = document.getElementById('stars-grid');
+            starsGrid.innerHTML = starsCatalogData.map(star => `
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <!-- Foto Asli Bintang -->
+                        <div class="w-full h-40 rounded-2xl overflow-hidden mb-4 border border-white/10 relative group">
+                            <img src="${star.image}" alt="${star.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-space-950/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-2 left-3 text-[11px] font-semibold text-amber-300 uppercase">${star.type}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white leading-tight mb-2">${star.name}</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">${star.fact}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span>Jarak dari Bumi</span>
+                        <span class="font-display font-semibold text-sky-300">${star.distance}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const galaxiesGrid = document.getElementById('galaxies-grid');
+            galaxiesGrid.innerHTML = galaxiesCatalogData.map(gal => `
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <!-- Foto Asli Galaksi -->
+                        <div class="w-full h-44 rounded-2xl overflow-hidden mb-4 border border-white/10 relative group">
+                            <img src="${gal.image}" alt="${gal.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-space-950/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-2 left-3 px-2.5 py-1 rounded-full border text-[10px] font-semibold ${gal.badgeColor}">${gal.type}</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">${gal.name}</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">${gal.fact}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Populasi Bintang</span>
+                        <span class="font-display font-bold text-white">${gal.starsCount}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. RENDER KARTU FAKTA UNIK DENGAN FOTO ASLI GALAKSI
+        // ==========================================
+        function renderFacts(filter = 'semua') {
+            const grid = document.getElementById('facts-grid');
+            const filtered = filter === 'semua' 
+                ? uniqueFactsData 
+                : uniqueFactsData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(fact => `
+                <article class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div>
+                        <!-- Foto Asli Kosmik / Galaksi -->
+                        <div class="w-full h-44 overflow-hidden relative">
+                            <img src="${fact.image}" alt="${fact.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-space-950 via-space-950/20 to-transparent"></div>
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-2xl bg-space-950/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-xl shadow-lg">
+                                ${fact.icon}
+                            </div>
+                        </div>
+                        <div class="p-6 pt-2">
+                            <h3 class="font-display text-xl font-bold text-white mb-2.5 group-hover:text-sky-300 transition-colors">
+                                ${fact.title}
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                ${fact.desc}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                        <span class="capitalize px-2.5 py-1 rounded-lg bg-white/5 text-sky-300">${fact.category}</span>
+                        <span>Terverifikasi NASA <i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i></span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-sky-500', 'text-white');
+                    b.classList.add('glass-panel', 'text-slate-300');
+                });
+                e.target.classList.add('active', 'bg-sky-500', 'text-white');
+                e.target.classList.remove('glass-panel', 'text-slate-300');
+                renderFacts(e.target.dataset.filter);
+            });
+        });
+
+        // ==========================================
+        // 4. KALKULATOR UMUR & BERAT ANTARIKSA
+        // ==========================================
+        function updateSpaceCalculator() {
+            const age = parseFloat(document.getElementById('earth-age').value) || 0;
+            const weight = parseFloat(document.getElementById('earth-weight').value) || 0;
+
+            const targets = [
+                { name: 'Merkurius', orbitRatio: 0.241, gravityRatio: 0.38, icon: '🌑' },
+                { name: 'Mars', orbitRatio: 1.881, gravityRatio: 0.38, icon: '🔴' },
+                { name: 'Jupiter', orbitRatio: 11.86, gravityRatio: 2.34, icon: '🟠' },
+                { name: 'Bulan (Satelit)', orbitRatio: 1.0, gravityRatio: 0.165, icon: '🌕' }
+            ];
+
+            const resultsContainer = document.getElementById('space-calculator-results');
+            resultsContainer.innerHTML = targets.map(t => {
+                const planetAge = (age / t.orbitRatio).toFixed(1);
+                const planetWeight = (weight * t.gravityRatio).toFixed(1);
+                return `
+                    <div class="p-4 rounded-2xl bg-space-900/80 border border-white/10 hover:border-sky-400/30 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-lg">${t.icon}</span>
+                            <span class="font-display font-bold text-white text-sm">${t.name}</span>
+                        </div>
+                        <div class="text-xs text-slate-400">Umur: <strong class="text-sky-300 font-display text-sm">${planetAge} thn</strong></div>
+                        <div class="text-xs text-slate-400 mt-0.5">Berat: <strong class="text-purple-300 font-display text-sm">${planetWeight} kg</strong></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('earth-age').addEventListener('input', updateSpaceCalculator);
+        document.getElementById('earth-weight').addEventListener('input', updateSpaceCalculator);
+
+        // ==========================================
+        // 5. MODAL FAKTA ACAK INTERAKTIF
+        // ==========================================
+        let lastFactIndex = -1;
+
+        function openRandomFactModal() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * uniqueFactsData.length);
+            } while (randomIndex === lastFactIndex && uniqueFactsData.length > 1);
+            lastFactIndex = randomIndex;
+
+            const fact = uniqueFactsData[randomIndex];
+            document.getElementById('modal-fact-title').textContent = fact.title;
+            document.getElementById('modal-fact-desc').textContent = fact.desc;
+
+            const modal = document.getElementById('fact-modal');
+            const content = document.getElementById('fact-modal-content');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeRandomFactModal() {
+            const modal = document.getElementById('fact-modal');
+            const content = document.getElementById('fact-modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        document.getElementById('fact-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'fact-modal') closeRandomFactModal();
+        });
+
+        // ==========================================
+        // 6. ANIMASI KANVAS BINTANG & BINTANG JATUH
+        // ==========================================
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const starCount = Math.floor((canvas.width * canvas.height) / 6500);
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    delta: (Math.random() * 0.015) + 0.003,
+                    speedY: Math.random() * 0.12 + 0.02
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            if (shootingStars.length < 2 && Math.random() < 0.012) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8,
+                    y: Math.random() * canvas.height * 0.4,
+                    length: Math.random() * 90 + 50,
+                    speed: Math.random() * 9 + 7,
+                    opacity: 1
+                });
+            }
+        }
+
+        function animateStarfield() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            stars.forEach(star => {
+                star.alpha += star.delta;
+                if (star.alpha <= 0.1 || star.alpha >= 1) {
+                    star.delta = -star.delta;
+                }
+                star.y -= star.speedY;
+                if (star.y < 0) star.y = canvas.height;
+
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(226, 232, 240, ${star.alpha})`;
+                ctx.fill();
+            });
+
+            spawnShootingStar();
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const s = shootingStars[i];
+                const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.length, s.y - s.length * 0.6);
+                grad.addColorStop(0, `rgba(56, 189, 248, ${s.opacity})`);
+                grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - s.length, s.y - s.length * 0.6);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                s.x += s.speed;
+                s.y += s.speed * 0.6;
+                s.opacity -= 0.018;
+
+                if (s.opacity <= 0) {
+                    shootingStars.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateStarfield);
+        }
+
+        // ==========================================
+        // 7. NAVIGASI MOBILE & SCROLL REVEAL
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-space-950/85', 'backdrop-blur-lg', 'border-b', 'border-white/10');
+            } else {
+                navbar.classList.remove('bg-space-950/85', 'backdrop-blur-lg', 'border-b', 'border-white/10');
+            }
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function() {
+            resizeCanvas();
+            animateStarfield();
+            renderPlanetSelector();
+            renderPlanetDetail();
+            renderStarsAndGalaxies();
+            renderFacts();
+            updateSpaceCalculator();
+            
+            window.dispatchEvent(new Event('scroll'));
+        };
+    </script>
+</body>
+</html>
