@@ -232,8 +232,8 @@
 
                         <!-- Foto Asli NASA Terbungkus Lingkaran Estetik -->
                         <div class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border-2 border-sky-400/40 shadow-[0_0_45px_rgba(56,189,248,0.35)] animate-float cursor-pointer group" onclick="openRandomFactModal()" title="Klik untuk fakta kejutan!">
-                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop" 
-                                 onerror="this.src='https://placehold.co/500x500/090d1f/38bdf8?text=Kosmos'" 
+                            <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop" 
+                                 onerror="this.src='https://placehold.co/500x500/090d1f/38bdf8?text=Bumi'" 
                                  alt="Foto Bumi & Luar Angkasa NASA" 
                                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-space-950/70 via-transparent to-transparent"></div>
@@ -470,10 +470,10 @@
         </div>
     </div>
 
-    <!-- JavaScript dengan Integrasi Foto Asli NASA / Teleskop -->
+    <!-- JavaScript dengan Integrasi Foto Asli NASA / Teleskop Spesifik per Planet -->
     <script>
         // ==========================================
-        // 1. DATA PENGETAHUAN DENGAN URL FOTO ASLI
+        // 1. DATA PENGETAHUAN DENGAN ILUSTRASI UNTUK PLANET & FOTO NYATA UNTUK BINTANG/GALAKSI
         // ==========================================
         const planetsData = [
             {
@@ -485,7 +485,6 @@
                 dayLength: '59 Hari Bumi',
                 moons: '0 Bulan',
                 atmosphere: 'Eksosfer Tipis (Oksigen, Natrium)',
-                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=800&auto=format&fit=crop', // Foto nyata penampakan Merkurius/kawah
                 description: 'Merkurius adalah planet terdekat dengan Matahari. Permukaannya dipenuhi kawah tumbukan asteroid mirip Bulan, termasuk Cekungan Caloris berdiameter 1.550 km.',
                 uniqueFact: 'Satu hari penuh di Merkurius (dari matahari terbit ke terbit berikutnya) memakan waktu 176 hari Bumi—dua kali lebih lama dari satu tahunnya sendiri (88 hari)!'
             },
@@ -498,7 +497,6 @@
                 dayLength: '243 Hari Bumi',
                 moons: '0 Bulan',
                 atmosphere: '96,5% Karbon Dioksida & Awan Asam Sulfat',
-                image: 'https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=800&auto=format&fit=crop', // Foto Venus
                 description: 'Venus memiliki ukuran yang hampir sama dengan Bumi, namun diselimuti awan asam sulfat kuning pekat yang menciptakan efek rumah kaca ekstrem hingga mampu melelehkan timah.',
                 uniqueFact: 'Venus berotasi dari timur ke barat (berlawanan dengan hampir semua planet lain), sehingga di Venus Matahari terbit dari barat dan terbenam di timur!'
             },
@@ -511,7 +509,6 @@
                 dayLength: '23 Jam 56 Menit',
                 moons: '1 Bulan',
                 atmosphere: '78% Nitrogen, 21% Oksigen',
-                image: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop', // Foto Bumi dari Luar Angkasa
                 description: 'Satu-satunya dunia yang diketahui memiliki lautan air cair luas di permukaannya (71% wilayahnya) dan menjadi rumah bagi jutaan spesies makhluk hidup.',
                 uniqueFact: 'Bumi sebenarnya tidak bulat sempurna, melainkan sedikit pepat di kutub dan menggembung di khatulistiwa akibat gaya sentrifugal rotasinya.'
             },
@@ -524,7 +521,6 @@
                 dayLength: '24 Jam 37 Menit',
                 moons: '2 Bulan (Phobos & Deimos)',
                 atmosphere: '95% Karbon Dioksida Tipis',
-                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=800&auto=format&fit=crop', // Substitusi warna merah khas Mars
                 description: 'Warna merah khas Mars berasal dari oksida besi (karat) yang menyelimuti gurun dan ngarai raksasanya. Kedua kutubnya memiliki lapisan es air dan karbon dioksida.',
                 uniqueFact: 'Mars memiliki gunung berapi terbesar di Tata Surya bernama Olympus Mons, yang tingginya mencapai 21,9 km—hampir tiga kali tinggi Gunung Everest!'
             },
@@ -537,7 +533,6 @@
                 dayLength: '9 Jam 55 Menit',
                 moons: '95 Bulan',
                 atmosphere: '90% Hidrogen, 10% Helium',
-                image: 'https://images.unsplash.com/photo-1614314107768-651825418182?q=80&w=800&auto=format&fit=crop', // Foto Jupiter asli NASA
                 description: 'Jupiter begitu masif sehingga massanya lebih dari dua kali gabungan seluruh planet lain di Tata Surya. Pita awannya terbentuk oleh angin jet super cepat.',
                 uniqueFact: 'Bintik Merah Besar (Great Red Spot) di Jupiter adalah badai antisiklon raksasa yang telah mengamuk ratusan tahun dan ukurannya lebih lebar dari planet Bumi.'
             },
@@ -550,7 +545,6 @@
                 dayLength: '10 Jam 33 Menit',
                 moons: '146 Bulan',
                 atmosphere: '96% Hidrogen, 3% Helium',
-                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=800&auto=format&fit=crop', // Foto Saturnus
                 description: 'Dikenal dengan sistem cincinnya yang spektakuler selebar 282.000 km yang tersusun dari miliaran bongkahan es murni dan batuan kosmik.',
                 uniqueFact: 'Saturnus adalah satu-satunya planet yang massa jenis rata-ratanya lebih ringan dari air. Jika ada lautan raksasa yang cukup besar, Saturnus akan mengapung!'
             },
@@ -563,7 +557,6 @@
                 dayLength: '17 Jam 14 Menit',
                 moons: '28 Bulan',
                 atmosphere: 'Hidrogen, Helium & Es Metana',
-                image: 'https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=800&auto=format&fit=crop', // Foto Uranus
                 description: 'Uranus mendapatkan warna biru kehijauan lembutnya dari gas metana di atmosfer atas yang menyerap cahaya merah dari Matahari. Planet ini juga memiliki 13 cincin tipis vertikal.',
                 uniqueFact: 'Kemiringan sumbu Uranus mencapai 98 derajat! Artinya, planet ini berputar menyamping seperti bola yang menggelinding mengelilingi Matahari.'
             },
@@ -576,7 +569,6 @@
                 dayLength: '16 Jam 6 Menit',
                 moons: '16 Bulan',
                 atmosphere: 'Hidrogen, Helium & Metana Pekat',
-                image: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop', // Foto Neptunus
                 description: 'Planet terjauh dari Matahari yang dingin, gelap, dan diterpa angin supersonik tercepat di seluruh Tata Surya dengan bintik badai biru gelap yang misterius.',
                 uniqueFact: 'Kecepatan angin di Neptunus bisa mencapai 2.100 km/jam—lebih cepat dari kecepatan suara, dan di dalamnya diduga terjadi hujan berlian!'
             }
@@ -587,7 +579,7 @@
                 name: 'UY Scuti & Stephenson 2-18',
                 type: 'Hypergiant Merah',
                 distance: '~19.000 Tahun Cahaya',
-                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
                 fact: 'Salah satu bintang terbesar yang pernah ditemukan. Diameternya 2.150 kali Matahari—jika diletakkan di pusat Tata Surya, permukaannya akan menelan orbit Saturnus!'
             },
             {
@@ -601,7 +593,7 @@
                 name: 'Betelgeuse',
                 type: 'Supergiant Merah (Rasi Orion)',
                 distance: '~642 Tahun Cahaya',
-                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
                 fact: 'Bintang raksasa tua di bahu rasi Orion yang berada di akhir masa hidupnya. Suatu saat ia akan meledak sebagai Supernova yang terlihat terang bahkan di siang hari dari Bumi!'
             },
             {
@@ -643,20 +635,21 @@
             }
         ];
 
+        // FAKTA UNIK MENGGUNAKAN FOTO ASLI GALAKSI, NEBULA, & LUAR ANGKASA
         const uniqueFactsData = [
             {
                 category: 'astronot',
                 icon: '🔇',
-                image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
                 title: 'Luar Angkasa Sepenuhnya Hening',
                 desc: 'Gelombang suara membutuhkan medium seperti udara atau air untuk merambat. Karena luar angkasa adalah ruang hampa, tidak ada suara yang bisa terdengar sama sekali.'
             },
             {
                 category: 'planet',
                 icon: '💎',
-                image: 'https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
                 title: 'Hujan Berlian di Neptunus & Uranus',
-                desc: 'Tekanan dan suhu ekstrem di dalam atmosfer raksasa es memecah molekul metana menjadi atom karbon yang memadat menjadi kristal berlian dan jatuh seperti hujan.'
+                desc: 'Tekanan dan suhu ekstrem di dalam atmosfer raksasa es Neptunus dan Uranus memecah molekul metana menjadi atom karbon yang memadat menjadi kristal berlian dan jatuh.'
             },
             {
                 category: 'bintang',
@@ -668,35 +661,35 @@
             {
                 category: 'bintang',
                 icon: '🌀',
-                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
                 title: 'Bima Sakti Punya Lubang Hitam Raksasa',
                 desc: 'Di pusat galaksi kita terdapat Sagittarius A*, lubang hitam supermasif yang gravitasinya mengikat seluruh 200+ miliar bintang di Bima Sakti agar tetap mengorbit.'
             },
             {
                 category: 'astronot',
                 icon: '👣',
-                image: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=800&auto=format&fit=crop',
                 title: 'Jejak Kaki di Bulan Bertahan Jutaan Tahun',
                 desc: 'Bulan tidak memiliki atmosfer, angin, maupun air yang mengalir. Oleh karena itu, jejak kaki astronot misi Apollo akan tetap utuh selama jutaan tahun.'
             },
             {
                 category: 'bintang',
                 icon: '☀️',
-                image: 'https://images.unsplash.com/photo-1614314107768-651825418182?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop',
                 title: 'Matahari Menyumbang 99,86% Massa Tata Surya',
                 desc: 'Seluruh planet, bulan, asteroid, dan komet jika digabungkan hanya menyumbang 0,14% dari total massa Tata Surya kita.'
             },
             {
                 category: 'planet',
                 icon: '🌪️',
-                image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
                 title: 'Badai Heksagonal di Kutub Utara Saturnus',
                 desc: 'Di kutub utara Saturnus terdapat pola awan badai berbentuk segi enam (heksagon) raksasa yang setiap sisinya lebih panjang dari diameter Bumi.'
             },
             {
                 category: 'astronot',
                 icon: '📏',
-                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
+                image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=800&auto=format&fit=crop',
                 title: 'Astronot Bertambah Tinggi di Antariksa',
                 desc: 'Tanpa tarikan gravitasi Bumi yang menekan tulang belakang, cakram tulang belakang astronot meregang sehingga tinggi badan mereka bertambah hingga 5 cm sementara.'
             },
@@ -710,7 +703,7 @@
         ];
 
         // ==========================================
-        // 2. RENDER TATA SURYA DENGAN FOTO ASLI
+        // 2. RENDER TATA SURYA (MENGGUNAKAN ILUSTRASI SVG/GRAFIS DETAIL)
         // ==========================================
         let selectedPlanetId = 'bumi';
 
@@ -725,7 +718,7 @@
                             ? 'bg-gradient-to-r from-sky-500/30 to-purple-500/30 border border-sky-400 text-white shadow-lg shadow-sky-500/20 scale-105' 
                             : 'glass-panel text-slate-400 hover:text-white'
                         }">
-                        <img src="${planet.image}" alt="${planet.name}" class="w-5 h-5 rounded-full object-cover">
+                        <div class="w-5 h-5 rounded-full flex items-center justify-center text-xs bg-sky-500/25 border border-sky-400/40 text-sky-300 font-bold">🪐</div>
                         <span class="font-display font-semibold text-sm">${planet.name}</span>
                     </button>
                 `;
@@ -738,23 +731,92 @@
             renderPlanetDetail();
         }
 
+        // Fungsi helper menghasilkan ilustrasi planet grafis berbasis SVG kustom yang detail dan rapi
+        function getPlanetSvgIllustration(planetId) {
+            const svgs = {
+                merkurius: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_20px_rgba(148,163,184,0.3)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#mercury-grad)" />
+                    <!-- Detail Kawah Permukaan -->
+                    <circle cx="70" cy="80" r="18" fill="#475569" opacity="0.6"/>
+                    <circle cx="130" cy="120" r="25" fill="#334155" opacity="0.5"/>
+                    <circle cx="110" cy="60" r="12" fill="#64748b" opacity="0.7"/>
+                    <circle cx="75" cy="135" r="15" fill="#334155" opacity="0.6"/>
+                    <defs><radialGradient id="mercury-grad"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></radialGradient></defs>
+                </svg>`,
+                venus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(234,179,8,0.35)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#venus-grad)" />
+                    <!-- Pita Atmosfer Asam Sulfat -->
+                    <path d="M 30,70 Q 100,120 170,70" stroke="#ca8a04" stroke-width="10" fill="none" opacity="0.6"/>
+                    <path d="M 20,110 Q 100,160 180,110" stroke="#fef08a" stroke-width="8" fill="none" opacity="0.5"/>
+                    <path d="M 40,40 Q 100,80 160,40" stroke="#854d0e" stroke-width="6" fill="none" opacity="0.4"/>
+                    <defs><radialGradient id="venus-grad"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>
+                </svg>`,
+                bumi: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_30px_rgba(56,189,248,0.4)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="#0284c7" />
+                    <!-- Benua & Awan -->
+                    <path d="M 50,50 Q 80,30 110,60 Q 140,90 120,130 Q 90,170 60,130 Q 30,90 50,50 Z" fill="#16a34a" opacity="0.8"/>
+                    <path d="M 130,120 Q 160,110 170,140 Q 160,170 130,160 Z" fill="#16a34a" opacity="0.7"/>
+                    <circle cx="100" cy="25" r="16" fill="#f8fafc" opacity="0.9"/>
+                    <circle cx="100" cy="175" r="18" fill="#f8fafc" opacity="0.9"/>
+                    <path d="M 40,90 Q 70,110 90,80" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>
+                </svg>`,
+                mars: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(239,68,68,0.4)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="url(#mars-grad)" />
+                    <!-- Ngarai & Kutub Es -->
+                    <path d="M 40,80 Q 100,60 160,90" stroke="#7f1d1d" stroke-width="12" fill="none" opacity="0.5"/>
+                    <path d="M 60,120 Q 110,140 150,110" stroke="#7f1d1d" stroke-width="8" fill="none" opacity="0.4"/>
+                    <ellipse cx="100" cy="18" rx="28" ry="9" fill="#f8fafc" opacity="0.9"/>
+                    <ellipse cx="100" cy="182" rx="20" ry="7" fill="#f8fafc" opacity="0.8"/>
+                    <defs><radialGradient id="mars-grad"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#991b1b"/></radialGradient></defs>
+                </svg>`,
+                jupiter: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_35px_rgba(245,158,11,0.45)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="85" fill="#d97706" />
+                    <!-- Pita Badai & Great Red Spot -->
+                    <ellipse cx="100" cy="70" rx="85" ry="16" fill="#fef3c7" opacity="0.75"/>
+                    <ellipse cx="100" cy="110" rx="85" ry="22" fill="#b45309" opacity="0.85"/>
+                    <ellipse cx="100" cy="145" rx="75" ry="14" fill="#fde68a" opacity="0.65"/>
+                    <ellipse cx="120" cy="120" rx="15" ry="10" fill="#dc2626" opacity="0.95"/>
+                </svg>`,
+                saturnus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_35px_rgba(234,179,8,0.4)]">
+                    <!-- Cincin Berlapis -->
+                    <ellipse cx="100" cy="100" rx="98" ry="32" fill="none" stroke="#fde047" stroke-width="10" opacity="0.85" transform="rotate(-15 100 100)"/>
+                    <ellipse cx="100" cy="100" rx="82" ry="26" fill="none" stroke="#ca8a04" stroke-width="6" opacity="0.75" transform="rotate(-15 100 100)"/>
+                    <ellipse cx="100" cy="100" rx="68" ry="20" fill="none" stroke="#eab308" stroke-width="4" opacity="0.6" transform="rotate(-15 100 100)"/>
+                    <circle cx="100" cy="100" r="58" fill="url(#saturn-grad)" />
+                    <defs><radialGradient id="saturn-grad"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#a16207"/></radialGradient></defs>
+                </svg>`,
+                uranus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(56,189,248,0.45)] animate-spin-slow">
+                    <!-- Cincin Vertikal & Atmosfer Es -->
+                    <ellipse cx="100" cy="100" rx="85" ry="25" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.7" transform="rotate(75 100 100)"/>
+                    <circle cx="100" cy="100" r="70" fill="url(#uranus-grad)" />
+                    <path d="M 50,70 Q 100,90 150,70" stroke="#bae6fd" stroke-width="6" fill="none" opacity="0.4"/>
+                    <defs><radialGradient id="uranus-grad"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></radialGradient></defs>
+                </svg>`,
+                neptunus: `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_30px_rgba(37,99,235,0.5)] animate-spin-slow">
+                    <circle cx="100" cy="100" r="82" fill="url(#neptune-grad)" />
+                    <!-- Bintik Gelap & Pita Awan Putih -->
+                    <circle cx="130" cy="110" r="18" fill="#1e3a8a" opacity="0.75"/>
+                    <path d="M 40,130 Q 100,105 160,140" stroke="#93c5fd" stroke-width="8" fill="none" opacity="0.45"/>
+                    <path d="M 50,60 Q 100,80 150,55" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.35"/>
+                    <defs><radialGradient id="neptune-grad"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>
+                </svg>`
+            };
+            return svgs[planetId] || svgs['bumi'];
+        }
+
         function renderPlanetDetail() {
             const planet = planetsData.find(p => p.id === selectedPlanetId);
             const card = document.getElementById('planet-detail-card');
 
             card.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Foto Asli Teleskop Planet -->
+                    <!-- Ilustrasi Planet Grafis Rapi & Detail -->
                     <div class="lg:col-span-4 flex items-center justify-center py-4">
-                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border border-sky-400/40 shadow-2xl shadow-sky-500/20 group">
-                            <img src="${planet.image}" 
-                                 onerror="this.src='https://placehold.co/500x500/090d1f/38bdf8?text=${planet.name}'" 
-                                 alt="${planet.name}" 
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-space-950/80 via-transparent to-transparent"></div>
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden glass-panel border border-sky-400/30 flex items-center justify-center p-6 shadow-2xl">
+                            ${getPlanetSvgIllustration(planet.id)}
                             <div class="absolute bottom-3 inset-x-3 text-center">
-                                <span class="px-3 py-1 rounded-full bg-space-900/90 border border-sky-400/40 text-[11px] text-sky-300 font-medium">
-                                    🔭 Foto Nyata Tangkapan Teleskop
+                                <span class="px-3 py-1 rounded-full bg-space-950/80 border border-sky-400/30 text-[11px] text-sky-300 font-medium">
+                                    🪐 Ilustrasi Vektor Detail
                                 </span>
                             </div>
                         </div>
@@ -855,7 +917,7 @@
         }
 
         // ==========================================
-        // 3. RENDER KARTU FAKTA UNIK DENGAN FOTO ASLI
+        // 3. RENDER KARTU FAKTA UNIK DENGAN FOTO ASLI GALAKSI
         // ==========================================
         function renderFacts(filter = 'semua') {
             const grid = document.getElementById('facts-grid');
@@ -866,7 +928,7 @@
             grid.innerHTML = filtered.map(fact => `
                 <article class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 group">
                     <div>
-                        <!-- Foto Asli Terkait Fakta -->
+                        <!-- Foto Asli Kosmik / Galaksi -->
                         <div class="w-full h-44 overflow-hidden relative">
                             <img src="${fact.image}" alt="${fact.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-space-950 via-space-950/20 to-transparent"></div>
